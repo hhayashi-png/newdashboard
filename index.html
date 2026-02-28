@@ -8,27 +8,39 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root {
-    --bg: #0B0F1A;
-    --card: #131825;
-    --card-hover: #1A2035;
-    --border: #1E2740;
-    --text: #E8ECF4;
-    --text-sub: #8891A5;
-    --accent: #6C5CE7;
-    --accent-light: #A29BFE;
-    --success: #00CEC9;
-    --warning: #FDCB6E;
-    --danger: #FF6B6B;
-    --blue: #74B9FF;
-    --pink: #FD79A8;
-    --orange: #E17055;
-    --teal: #00B894;
+    /* ── Light Theme (White + Pink) ── */
+    --bg: #FFF7FB;              /* very light pink-ish white */
+    --bg2: #FFFFFF;             /* pure white */
+    --card: #FFFFFF;
+    --card-hover: #FFF0F7;
+    --border: #F1D7E6;          /* soft pink border */
+    --text: #1F2937;            /* slate-800 */
+    --text-sub: #6B7280;        /* slate-500 */
+    --muted: #9CA3AF;           /* slate-400 */
+
+    --accent: #FF4D9D;          /* main pink */
+    --accent-light: #FF8FC2;    /* light pink */
+    --accent-ghost: rgba(255,77,157,0.12);
+
+    --success: #10B981;         /* green */
+    --warning: #F59E0B;         /* amber */
+    --danger: #EF4444;          /* red */
+    --blue: #3B82F6;            /* blue */
+    --pink: #FF4D9D;
+    --orange: #F97316;
+    --teal: #14B8A6;
+
+    --shadow: 0 10px 30px rgba(31,41,55,0.08);
+    --shadow2: 0 6px 18px rgba(31,41,55,0.10);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    background: var(--bg);
+    background:
+      radial-gradient(1000px 500px at 20% 0%, rgba(255,77,157,0.10), transparent 55%),
+      radial-gradient(900px 450px at 90% 10%, rgba(59,130,246,0.08), transparent 55%),
+      linear-gradient(180deg, var(--bg) 0%, #FFFFFF 55%, #FFFFFF 100%);
     color: var(--text);
     font-family: 'DM Sans', 'Noto Sans JP', sans-serif;
     min-height: 100vh;
@@ -36,130 +48,220 @@
 
   /* ── Header ── */
   .header {
-    background: linear-gradient(135deg, var(--card) 0%, var(--bg) 100%);
+    background:
+      linear-gradient(135deg, rgba(255,77,157,0.10) 0%, rgba(255,255,255,0.9) 55%, rgba(59,130,246,0.06) 100%);
     border-bottom: 1px solid var(--border);
-    padding: 24px 32px 0;
+    padding: 22px 32px 0;
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(20px);
+    backdrop-filter: blur(16px);
   }
-  .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
   .header-title { display: flex; align-items: center; gap: 12px; }
+
   .header-icon {
-    width: 40px; height: 40px; border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent), var(--success));
-    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    width: 42px; height: 42px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 55%, rgba(59,130,246,0.7) 120%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+    box-shadow: 0 12px 25px rgba(255,77,157,0.25);
   }
-  .header h1 { font-size: 22px; font-weight: 800; }
+  .header h1 { font-size: 22px; font-weight: 800; letter-spacing: 0.2px; }
   .header-sub { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+
   .live-badge {
-    padding: 6px 14px; border-radius: 20px;
-    background: rgba(0,206,201,0.13); border: 1px solid rgba(0,206,201,0.27);
-    font-size: 12px; color: var(--success); font-weight: 600;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(16,185,129,0.10); border: 1px solid rgba(16,185,129,0.22);
+    font-size: 12px; color: var(--success); font-weight: 700;
   }
   .refresh-btn {
-    padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text-sub); font-size: 12px;
-    cursor: pointer; font-weight: 600; margin-left: 8px; transition: all 0.2s;
+    padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.8);
+    color: var(--text-sub);
+    font-size: 12px;
+    cursor: pointer; font-weight: 700;
+    margin-left: 8px;
+    transition: all 0.18s ease;
+    box-shadow: 0 6px 16px rgba(31,41,55,0.06);
   }
-  .refresh-btn:hover { background: var(--card-hover); color: var(--text); border-color: var(--accent); }
-  .refresh-btn.loading { opacity: 0.5; pointer-events: none; }
+  .refresh-btn:hover {
+    background: var(--card-hover);
+    color: var(--text);
+    border-color: rgba(255,77,157,0.35);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow2);
+  }
+  .refresh-btn.loading { opacity: 0.65; pointer-events: none; transform: none; }
 
   /* ── Tabs ── */
-  .tabs { display: flex; gap: 4px; }
+  .tabs { display: flex; gap: 6px; }
   .tab {
-    padding: 10px 20px; border-radius: 10px 10px 0 0; border: none;
-    background: transparent; color: var(--text-sub); font-size: 13px;
-    font-weight: 500; cursor: pointer; transition: all 0.2s;
-    font-family: inherit; border-top: 2px solid transparent;
+    padding: 10px 18px;
+    border-radius: 12px 12px 0 0;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-sub);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+    border-top: 2px solid transparent;
   }
+  .tab:hover { color: var(--text); background: rgba(255,77,157,0.06); }
   .tab.active {
-    background: var(--card); color: var(--text);
-    font-weight: 700; border-top-color: var(--accent);
+    background: rgba(255,255,255,0.9);
+    color: var(--text);
+    border-color: var(--border);
+    border-bottom-color: transparent;
+    border-top-color: var(--accent);
+    box-shadow: 0 -8px 22px rgba(31,41,55,0.06);
   }
 
   /* ── Content ── */
-  .content { padding: 28px 32px; max-width: 1200px; margin: 0 auto; }
+  .content { padding: 26px 32px; max-width: 1200px; margin: 0 auto; }
 
   /* ── KPI Cards ── */
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 32px; }
-  .kpi-card {
-    background: linear-gradient(135deg, var(--card) 0%, var(--card-hover) 100%);
-    border: 1px solid var(--border); border-radius: 16px;
-    padding: 20px 24px; position: relative; overflow: hidden;
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
   }
-  .kpi-card .bg-icon { position: absolute; top: -10px; right: -10px; font-size: 56px; opacity: 0.06; }
-  .kpi-label { font-size: 12px; color: var(--text-sub); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; font-weight: 600; }
-  .kpi-value { font-size: 28px; font-weight: 800; line-height: 1.1; }
+  .kpi-card {
+    background:
+      radial-gradient(600px 180px at 20% 0%, rgba(255,77,157,0.10), transparent 55%),
+      linear-gradient(135deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.78) 100%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(31,41,55,0.12); }
+  .kpi-card .bg-icon { position: absolute; top: -10px; right: -10px; font-size: 56px; opacity: 0.10; }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-sub);
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 800;
+  }
+  .kpi-value { font-size: 28px; font-weight: 900; line-height: 1.1; }
   .kpi-sub { font-size: 12px; color: var(--text-sub); margin-top: 6px; }
-  .kpi-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+  .kpi-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; opacity: 0.95; }
 
   /* ── Section ── */
-  .section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; margin-top: 8px; }
+  .section-title { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; margin-top: 8px; }
   .section-title .icon { font-size: 22px; }
-  .section-title h2 { font-size: 20px; font-weight: 700; }
-  .section-title .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); margin-left: 8px; }
+  .section-title h2 { font-size: 20px; font-weight: 900; letter-spacing: 0.2px; }
+  .section-title .line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, rgba(255,77,157,0.35), rgba(241,215,230,0.6), transparent);
+    margin-left: 8px;
+  }
 
   /* ── Chart Container ── */
   .chart-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 24px; margin-bottom: 24px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 22px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
   }
-  .chart-card-title { font-size: 14px; font-weight: 700; margin-bottom: 16px; }
-  .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+  .chart-card-title { font-size: 14px; font-weight: 900; margin-bottom: 14px; color: var(--text); }
+  .chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 28px; }
 
   /* ── Staff Selector ── */
-  .staff-selector { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .staff-selector { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
   .staff-btn {
-    padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text-sub); font-size: 12px;
-    font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit;
+    padding: 7px 14px; border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.85);
+    color: var(--text-sub);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+    box-shadow: 0 6px 16px rgba(31,41,55,0.06);
   }
-  .staff-btn.active { border-color: var(--accent); background: rgba(108,92,231,0.2); color: var(--accent-light); }
-  .staff-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .stat-item { padding: 8px 0; border-bottom: 1px solid var(--border); }
-  .stat-label { font-size: 10px; color: var(--text-sub); margin-bottom: 2px; }
-  .stat-value { font-size: 16px; font-weight: 700; }
+  .staff-btn:hover { transform: translateY(-1px); border-color: rgba(255,77,157,0.35); background: var(--card-hover); }
+  .staff-btn.active {
+    border-color: rgba(255,77,157,0.55);
+    background: var(--accent-ghost);
+    color: var(--accent);
+    box-shadow: 0 10px 22px rgba(255,77,157,0.18);
+  }
+
+  .staff-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .stat-item { padding: 8px 0; border-bottom: 1px solid rgba(241,215,230,0.75); }
+  .stat-label { font-size: 10px; color: var(--text-sub); margin-bottom: 2px; font-weight: 700; }
+  .stat-value { font-size: 16px; font-weight: 900; }
   .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
   /* ── Progress Bar ── */
   .progress-item { margin-bottom: 14px; }
   .progress-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
-  .progress-label { font-size: 12px; color: var(--text-sub); }
-  .progress-value { font-size: 12px; font-weight: 700; }
-  .progress-track { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
-  .progress-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+  .progress-label { font-size: 12px; color: var(--text-sub); font-weight: 800; }
+  .progress-value { font-size: 12px; font-weight: 900; }
+  .progress-track { height: 9px; border-radius: 999px; background: rgba(241,215,230,0.55); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
 
   /* ── Scatter Grid ── */
-  .scatter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+  .scatter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
   .scatter-item {
-    background: rgba(11,15,26,0.53); border-radius: 12px; padding: 14px 12px; text-align: center;
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px;
+    padding: 14px 12px;
+    text-align: center;
+    box-shadow: 0 10px 22px rgba(31,41,55,0.07);
   }
-  .scatter-name { font-size: 11px; font-weight: 600; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .scatter-rate { font-size: 18px; font-weight: 800; }
-  .scatter-price { font-size: 11px; color: var(--text-sub); margin-top: 4px; }
+  .scatter-name { font-size: 11px; font-weight: 900; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scatter-rate { font-size: 18px; font-weight: 1000; }
+  .scatter-price { font-size: 11px; color: var(--text-sub); margin-top: 4px; font-weight: 700; }
+
   .badge {
-    display: inline-block; padding: 2px 10px; border-radius: 20px;
-    font-size: 12px; font-weight: 700; margin-top: 4px;
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 900; margin-top: 6px;
   }
-  .badge.good { background: rgba(0,206,201,0.13); color: var(--success); border: 1px solid rgba(0,206,201,0.2); }
-  .badge.bad { background: rgba(255,107,107,0.13); color: var(--danger); border: 1px solid rgba(255,107,107,0.2); }
+  .badge.good { background: rgba(16,185,129,0.12); color: var(--success); border: 1px solid rgba(16,185,129,0.22); }
+  .badge.bad  { background: rgba(239,68,68,0.10); color: var(--danger); border: 1px solid rgba(239,68,68,0.18); }
 
   .tab-content { display: none; }
   .tab-content.active { display: block; }
 
   /* ── Data Source Config ── */
   .config-banner {
-    background: linear-gradient(135deg, rgba(108,92,231,0.15), rgba(0,206,201,0.1));
-    border: 1px solid rgba(108,92,231,0.3); border-radius: 12px;
-    padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px;
+    background: linear-gradient(135deg, rgba(255,77,157,0.12), rgba(59,130,246,0.06));
+    border: 1px solid rgba(255,77,157,0.22);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
   }
   .config-banner .icon { font-size: 24px; }
-  .config-banner .text { font-size: 13px; color: var(--text-sub); line-height: 1.5; }
-  .config-banner code { background: rgba(0,0,0,0.3); padding: 2px 6px; border-radius: 4px; font-size: 12px; color: var(--accent-light); }
+  .config-banner .text { font-size: 13px; color: var(--text-sub); line-height: 1.55; }
+  .config-banner code {
+    background: rgba(255,77,157,0.10);
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--accent);
+    border: 1px solid rgba(255,77,157,0.18);
+    font-weight: 800;
+  }
 
-  .footer { text-align: center; padding: 24px 32px 40px; font-size: 11px; color: rgba(136,145,165,0.53); }
+  .footer { text-align: center; padding: 22px 32px 38px; font-size: 11px; color: rgba(107,114,128,0.75); }
 
   @media (max-width: 768px) {
     .chart-grid-2 { grid-template-columns: 1fr; }
@@ -205,7 +307,7 @@
     <div class="text">
       <strong style="color:var(--text)">Google Sheets API 連携設定</strong><br>
       下記の <code>CONFIG</code> セクション（HTMLファイル内）にスプレッドシートIDとAPIキーを設定すると、リアルタイムでデータが反映されます。
-      設定方法は <a href="#" style="color:var(--accent-light)">README</a> を参照してください。
+      設定方法は <a href="#" style="color:var(--accent);font-weight:900;text-decoration:none;border-bottom:1px dashed rgba(255,77,157,0.55)">README</a> を参照してください。
     </div>
   </div>
 
@@ -255,7 +357,7 @@
 
   <!-- TAB: Staff Detail -->
   <div class="tab-content" id="tab-staff">
-    <div style="font-size:13px;color:var(--text-sub);margin-bottom:8px">スタッフ選択</div>
+    <div style="font-size:13px;color:var(--text-sub);margin-bottom:8px;font-weight:800">スタッフ選択</div>
     <div class="staff-selector" id="staffSelector"></div>
     <div class="staff-detail-grid">
       <div>
@@ -280,23 +382,11 @@
 <script>
 // ══════════════════════════════════════════════════════════
 // CONFIG: Google Sheets API 連携設定
-// ──────────────────────────────────────────────────────────
-// ① Google Cloud Console で APIキーを取得
-// ② スプレッドシートを「リンクを知っている全員が閲覧可」に設定
-// ③ 下記の値を埋める
 // ══════════════════════════════════════════════════════════
 const CONFIG = {
-  // スプレッドシートのURLから取得できるID
-  // 例: https://docs.google.com/spreadsheets/d/【ここがID】/edit
   SPREADSHEET_ID: '',
-
-  // Google Cloud Console で発行したAPIキー
   API_KEY: '',
-
-  // データ範囲（シート名!セル範囲）
   RANGE: 'スタッフアラート(直営)!A4:R39',
-
-  // 基準値（行5のデータ）
   STANDARDS: {
     newContractRate: 0.35,
     newContractUnitPrice: 50000,
@@ -365,7 +455,6 @@ async function fetchFromGoogleSheets() {
 function parseSheetData(rows) {
   if (!rows || rows.length < 3) return null;
 
-  // 行1=ヘッダー, 行2=基準値, 行3以降=スタッフデータ
   const parsed = [];
   for (let i = 2; i < rows.length; i++) {
     const r = rows[i];
@@ -456,11 +545,15 @@ function kpiHTML(label, value, sub, color, icon) {
 }
 
 // ══════════════════════════════════════════════════════════
-// CHART CONFIG (Chart.js defaults)
+// CHART CONFIG (Chart.js defaults)  ※ライトテーマ調整
 // ══════════════════════════════════════════════════════════
-Chart.defaults.color = '#8891A5';
-Chart.defaults.borderColor = '#1E2740';
+Chart.defaults.color = '#6B7280';
+Chart.defaults.borderColor = 'rgba(241,215,230,0.9)';
 Chart.defaults.font.family = "'DM Sans','Noto Sans JP',sans-serif";
+
+/* 目盛り・グリッドをもう少し柔らかく */
+const SOFT_GRID = 'rgba(241,215,230,0.7)';
+const SOFT_AXIS = 'rgba(241,215,230,0.95)';
 
 function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
 
@@ -472,23 +565,38 @@ function renderAll() {
 
   // ── Overview KPIs ──
   document.getElementById('kpi-overview').innerHTML = [
-    kpiHTML('新規担当数 合計', t.totalAssigned, `${t.staffCount}名のスタッフ`, '#6C5CE7', '👥'),
-    kpiHTML('新規契約数 合計', t.totalContracts, `契約率 ${pct(t.avgRate)}`, '#00CEC9', '✅'),
-    kpiHTML('新規売上 合計', fmt(t.totalSales), `平均単価 ${fmt(t.avgUnit)}`, '#74B9FF', '💰'),
-    kpiHTML('基準達成率', `${t.aboveStd}/${t.staffCount}`, `${Math.round(t.aboveStd/t.staffCount*100)}%が基準(35%)以上`, t.aboveStd > t.staffCount/2 ? '#00CEC9' : '#FDCB6E', '🎯'),
+    kpiHTML('新規担当数 合計', t.totalAssigned, `${t.staffCount}名のスタッフ`, '#FF4D9D', '👥'),
+    kpiHTML('新規契約数 合計', t.totalContracts, `契約率 ${pct(t.avgRate)}`, '#10B981', '✅'),
+    kpiHTML('新規売上 合計', fmt(t.totalSales), `平均単価 ${fmt(t.avgUnit)}`, '#3B82F6', '💰'),
+    kpiHTML('基準達成率', `${t.aboveStd}/${t.staffCount}`, `${Math.round(t.aboveStd/t.staffCount*100)}%が基準(35%)以上`, t.aboveStd > t.staffCount/2 ? '#10B981' : '#F59E0B', '🎯'),
   ].join('');
 
   // ── Distribution Chart ──
-  const buckets = [{r:'0%',c:0,bg:'#FF6B6B'},{r:'1-25%',c:0,bg:'#E17055'},{r:'26-35%',c:0,bg:'#FDCB6E'},{r:'36-50%',c:0,bg:'#74B9FF'},{r:'51-75%',c:0,bg:'#A29BFE'},{r:'76-100%',c:0,bg:'#00CEC9'}];
+  const buckets = [
+    {r:'0%',c:0,bg:'#EF4444'},
+    {r:'1-25%',c:0,bg:'#F97316'},
+    {r:'26-35%',c:0,bg:'#F59E0B'},
+    {r:'36-50%',c:0,bg:'#3B82F6'},
+    {r:'51-75%',c:0,bg:'#FF8FC2'},
+    {r:'76-100%',c:0,bg:'#10B981'}
+  ];
   staffData.forEach(d => {
     const r = d.newContractRate * 100;
     if (r===0) buckets[0].c++; else if (r<=25) buckets[1].c++; else if (r<=35) buckets[2].c++; else if (r<=50) buckets[3].c++; else if (r<=75) buckets[4].c++; else buckets[5].c++;
   });
+
   destroyChart('dist');
   charts['dist'] = new Chart(document.getElementById('chartDistribution'), {
     type: 'bar',
-    data: { labels: buckets.map(b=>b.r), datasets: [{ data: buckets.map(b=>b.c), backgroundColor: buckets.map(b=>b.bg), borderRadius: 6, barPercentage: 0.7 }] },
-    options: { responsive:true, plugins:{legend:{display:false}}, scales:{y:{beginAtZero:true,ticks:{stepSize:1}}} }
+    data: { labels: buckets.map(b=>b.r), datasets: [{ data: buckets.map(b=>b.c), backgroundColor: buckets.map(b=>b.bg), borderRadius: 10, barPercentage: 0.7 }] },
+    options: {
+      responsive:true,
+      plugins:{ legend:{display:false} },
+      scales:{
+        x:{ grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} },
+        y:{ beginAtZero:true, ticks:{stepSize:1}, grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} }
+      }
+    }
   });
 
   // ── Category Compare ──
@@ -498,11 +606,18 @@ function renderAll() {
     data: {
       labels: ['新規全体','オンデマンド','ハーブ'],
       datasets: [
-        { label:'実績', data:[t.avgRate*100,t.avgOndaRate*100,t.avgHerbRate*100], backgroundColor:['#6C5CE7','#74B9FF','#00B894'], borderRadius:6, barPercentage:0.5 },
-        { label:'基準', data:[STD.newContractRate*100,STD.ondaContractRate*100,STD.herbContractRate*100], backgroundColor:['rgba(108,92,231,0.25)','rgba(116,185,255,0.25)','rgba(0,184,148,0.25)'], borderRadius:6, barPercentage:0.5 }
+        { label:'実績', data:[t.avgRate*100,t.avgOndaRate*100,t.avgHerbRate*100], backgroundColor:['#FF4D9D','#3B82F6','#14B8A6'], borderRadius:10, barPercentage:0.5 },
+        { label:'基準', data:[STD.newContractRate*100,STD.ondaContractRate*100,STD.herbContractRate*100], backgroundColor:['rgba(255,77,157,0.18)','rgba(59,130,246,0.18)','rgba(20,184,166,0.18)'], borderRadius:10, barPercentage:0.5 }
       ]
     },
-    options: { responsive:true, plugins:{legend:{position:'bottom',labels:{boxWidth:12}}}, scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}}} }
+    options: {
+      responsive:true,
+      plugins:{ legend:{position:'bottom',labels:{boxWidth:12}} },
+      scales:{
+        x:{ grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} },
+        y:{ beginAtZero:true,max:100, ticks:{callback:v=>v+'%'}, grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} }
+      }
+    }
   });
 
   // ── Ranking TOP10 ──
@@ -512,18 +627,31 @@ function renderAll() {
     type: 'bar',
     data: {
       labels: ranked.map(d=>d.name),
-      datasets: [{ data: ranked.map(d=>d.newContractRate*100), backgroundColor: ranked.map(d=>d.newContractRate>=STD.newContractRate?'#00CEC9':'#FDCB6E'), borderRadius:6, barPercentage:0.6 }]
+      datasets: [{
+        data: ranked.map(d=>d.newContractRate*100),
+        backgroundColor: ranked.map(d=>d.newContractRate>=STD.newContractRate?'#10B981':'#F59E0B'),
+        borderRadius:10,
+        barPercentage:0.6
+      }]
     },
-    options: { indexAxis:'y', responsive:true, plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}}} }
+    options: {
+      indexAxis:'y',
+      responsive:true,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ beginAtZero:true,max:100, ticks:{callback:v=>v+'%'}, grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} },
+        y:{ grid:{display:false}, border:{color:SOFT_AXIS} }
+      }
+    }
   });
 
   // ── New Contracts Tab ──
   document.getElementById('kpi-new').innerHTML = [
-    kpiHTML('新規担当数', t.totalAssigned, '', '#6C5CE7', '📋'),
-    kpiHTML('新規契約数', t.totalContracts, '', '#00CEC9', '📝'),
-    kpiHTML('新規契約率', pct(t.avgRate), `基準: ${pct(STD.newContractRate)}`, t.avgRate>=STD.newContractRate?'#00CEC9':'#FF6B6B', '📊'),
-    kpiHTML('新規売上合計', fmt(t.totalSales), '', '#74B9FF', '💴'),
-    kpiHTML('平均契約単価', fmt(t.avgUnit), `基準: ${fmt(STD.newContractUnitPrice)}`, '#FD79A8', '💎'),
+    kpiHTML('新規担当数', t.totalAssigned, '', '#FF4D9D', '📋'),
+    kpiHTML('新規契約数', t.totalContracts, '', '#10B981', '📝'),
+    kpiHTML('新規契約率', pct(t.avgRate), `基準: ${pct(STD.newContractRate)}`, t.avgRate>=STD.newContractRate?'#10B981':'#EF4444', '📊'),
+    kpiHTML('新規売上合計', fmt(t.totalSales), '', '#3B82F6', '💴'),
+    kpiHTML('平均契約単価', fmt(t.avgUnit), `基準: ${fmt(STD.newContractUnitPrice)}`, '#FF4D9D', '💎'),
   ].join('');
 
   const salesSorted = [...staffData].sort((a,b)=>b.newSales-a.newSales).slice(0,15);
@@ -532,18 +660,31 @@ function renderAll() {
     type: 'bar',
     data: {
       labels: salesSorted.map(d=>d.name),
-      datasets: [{ data: salesSorted.map(d=>d.newSales), backgroundColor: salesSorted.map((_,i)=>i<3?'#00CEC9':i<7?'#74B9FF':'#6C5CE7'), borderRadius:6, barPercentage:0.6 }]
+      datasets: [{
+        data: salesSorted.map(d=>d.newSales),
+        backgroundColor: salesSorted.map((_,i)=>i<3?'#10B981':i<7?'#3B82F6':'#FF4D9D'),
+        borderRadius:10,
+        barPercentage:0.6
+      }]
     },
-    options: { indexAxis:'y', responsive:true, plugins:{legend:{display:false}}, scales:{x:{ticks:{callback:v=>'¥'+(v/1000).toFixed(0)+'K'}}} }
+    options: {
+      indexAxis:'y',
+      responsive:true,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ ticks:{callback:v=>'¥'+(v/1000).toFixed(0)+'K'}, grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} },
+        y:{ grid:{display:false}, border:{color:SOFT_AXIS} }
+      }
+    }
   });
 
   // Scatter-like grid
   const contracted = staffData.filter(d=>d.newContracts>0);
   document.getElementById('scatterGrid').innerHTML = contracted.map(d => {
     const good = d.newContractRate >= STD.newContractRate;
-    return `<div class="scatter-item" style="border:1px solid ${good?'rgba(0,206,201,0.27)':'rgba(255,107,107,0.27)'}">
+    return `<div class="scatter-item" style="border:1px solid ${good?'rgba(16,185,129,0.25)':'rgba(239,68,68,0.22)'}">
       <div class="scatter-name">${d.name}</div>
-      <div class="scatter-rate" style="color:${good?'#00CEC9':'#FDCB6E'}">${pct(d.newContractRate)}</div>
+      <div class="scatter-rate" style="color:${good?'#10B981':'#F59E0B'}">${pct(d.newContractRate)}</div>
       <div class="scatter-price">${fmt(d.newContractUnitPrice)}</div>
       <span class="badge ${good?'good':'bad'}">${good?'達成':'未達'}</span>
     </div>`;
@@ -551,10 +692,10 @@ function renderAll() {
 
   // ── Onda Tab ──
   document.getElementById('kpi-onda').innerHTML = [
-    kpiHTML('オンダ新規数', t.totalOndaNew, '', '#74B9FF', '⚡'),
-    kpiHTML('オンダ契約数', t.totalOndaContracts, '', '#00CEC9', '✨'),
-    kpiHTML('オンダ契約率', pct(t.avgOndaRate), `基準: ${pct(STD.ondaContractRate)}`, t.avgOndaRate>=STD.ondaContractRate?'#00CEC9':'#FF6B6B', '📈'),
-    kpiHTML('オンダ売上合計', fmt(t.totalOndaSales), '', '#FD79A8', '💰'),
+    kpiHTML('オンダ新規数', t.totalOndaNew, '', '#3B82F6', '⚡'),
+    kpiHTML('オンダ契約数', t.totalOndaContracts, '', '#10B981', '✨'),
+    kpiHTML('オンダ契約率', pct(t.avgOndaRate), `基準: ${pct(STD.ondaContractRate)}`, t.avgOndaRate>=STD.ondaContractRate?'#10B981':'#EF4444', '📈'),
+    kpiHTML('オンダ売上合計', fmt(t.totalOndaSales), '', '#FF4D9D', '💰'),
   ].join('');
 
   const ondaData = staffData.filter(d=>d.ondaNew>0).sort((a,b)=>b.ondaContractRate-a.ondaContractRate);
@@ -563,9 +704,22 @@ function renderAll() {
     type: 'bar',
     data: {
       labels: ondaData.map(d=>d.name),
-      datasets: [{ data: ondaData.map(d=>d.ondaContractRate*100), backgroundColor: ondaData.map(d=>d.ondaContractRate>=STD.ondaContractRate?'#00CEC9':d.ondaContractRate>0?'#FDCB6E':'#FF6B6B'), borderRadius:6, barPercentage:0.6 }]
+      datasets: [{
+        data: ondaData.map(d=>d.ondaContractRate*100),
+        backgroundColor: ondaData.map(d=>d.ondaContractRate>=STD.ondaContractRate?'#10B981':d.ondaContractRate>0?'#F59E0B':'#EF4444'),
+        borderRadius:10,
+        barPercentage:0.6
+      }]
     },
-    options: { indexAxis:'y', responsive:true, plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}}} }
+    options: {
+      indexAxis:'y',
+      responsive:true,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ beginAtZero:true,max:100, ticks:{callback:v=>v+'%'}, grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} },
+        y:{ grid:{display:false}, border:{color:SOFT_AXIS} }
+      }
+    }
   });
 
   const ondaPrice = ondaData.filter(d=>d.ondaContractUnitPrice>0).sort((a,b)=>b.ondaContractUnitPrice-a.ondaContractUnitPrice);
@@ -574,17 +728,29 @@ function renderAll() {
     type: 'bar',
     data: {
       labels: ondaPrice.map(d=>d.name),
-      datasets: [{ data: ondaPrice.map(d=>d.ondaContractUnitPrice), backgroundColor: ondaPrice.map((_,i)=>i%2===0?'#74B9FF':'#A29BFE'), borderRadius:6, barPercentage:0.6 }]
+      datasets: [{
+        data: ondaPrice.map(d=>d.ondaContractUnitPrice),
+        backgroundColor: ondaPrice.map((_,i)=>i%2===0?'#3B82F6':'#FF8FC2'),
+        borderRadius:10,
+        barPercentage:0.6
+      }]
     },
-    options: { responsive:true, plugins:{legend:{display:false}}, scales:{y:{ticks:{callback:v=>'¥'+(v/1000).toFixed(0)+'K'}}} }
+    options: {
+      responsive:true,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} },
+        y:{ ticks:{callback:v=>'¥'+(v/1000).toFixed(0)+'K'}, grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} }
+      }
+    }
   });
 
   // ── Herb Tab ──
   document.getElementById('kpi-herb').innerHTML = [
-    kpiHTML('ハーブ新規数', t.totalHerbNew, '', '#00B894', '🌿'),
-    kpiHTML('ハーブ契約数', t.totalHerbContracts, '', '#00CEC9', '✅'),
-    kpiHTML('ハーブ契約率', pct(t.avgHerbRate), `基準: ${pct(STD.herbContractRate)}`, t.avgHerbRate>=STD.herbContractRate?'#00CEC9':'#FF6B6B', '🎯'),
-    kpiHTML('ハーブ売上合計', fmt(t.totalHerbSales), '', '#FD79A8', '💰'),
+    kpiHTML('ハーブ新規数', t.totalHerbNew, '', '#14B8A6', '🌿'),
+    kpiHTML('ハーブ契約数', t.totalHerbContracts, '', '#10B981', '✅'),
+    kpiHTML('ハーブ契約率', pct(t.avgHerbRate), `基準: ${pct(STD.herbContractRate)}`, t.avgHerbRate>=STD.herbContractRate?'#10B981':'#EF4444', '🎯'),
+    kpiHTML('ハーブ売上合計', fmt(t.totalHerbSales), '', '#FF4D9D', '💰'),
   ].join('');
 
   const herbData = staffData.filter(d=>d.herbNew>0).sort((a,b)=>b.herbContractRate-a.herbContractRate);
@@ -593,9 +759,22 @@ function renderAll() {
     type: 'bar',
     data: {
       labels: herbData.map(d=>d.name),
-      datasets: [{ data: herbData.map(d=>d.herbContractRate*100), backgroundColor: herbData.map(d=>d.herbContractRate>=STD.herbContractRate?'#00CEC9':d.herbContractRate>0?'#FDCB6E':'#FF6B6B'), borderRadius:6, barPercentage:0.6 }]
+      datasets: [{
+        data: herbData.map(d=>d.herbContractRate*100),
+        backgroundColor: herbData.map(d=>d.herbContractRate>=STD.herbContractRate?'#10B981':d.herbContractRate>0?'#F59E0B':'#EF4444'),
+        borderRadius:10,
+        barPercentage:0.6
+      }]
     },
-    options: { indexAxis:'y', responsive:true, plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}}} }
+    options: {
+      indexAxis:'y',
+      responsive:true,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{ beginAtZero:true,max:100, ticks:{callback:v=>v+'%'}, grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} },
+        y:{ grid:{display:false}, border:{color:SOFT_AXIS} }
+      }
+    }
   });
 
   const herbSales = herbData.filter(d=>d.herbSales>0).sort((a,b)=>b.herbSales-a.herbSales);
@@ -605,11 +784,18 @@ function renderAll() {
     data: {
       labels: herbSales.map(d=>d.name),
       datasets: [
-        { label:'売上', data: herbSales.map(d=>d.herbSales), backgroundColor:'#00B894', borderRadius:6, barPercentage:0.4 },
-        { label:'契約単価', data: herbSales.map(d=>d.herbUnitPrice), backgroundColor:'rgba(162,155,254,0.6)', borderRadius:6, barPercentage:0.4 }
+        { label:'売上', data: herbSales.map(d=>d.herbSales), backgroundColor:'#14B8A6', borderRadius:10, barPercentage:0.4 },
+        { label:'契約単価', data: herbSales.map(d=>d.herbUnitPrice), backgroundColor:'rgba(255,77,157,0.55)', borderRadius:10, barPercentage:0.4 }
       ]
     },
-    options: { responsive:true, plugins:{legend:{position:'bottom',labels:{boxWidth:12}}}, scales:{y:{ticks:{callback:v=>'¥'+(v/1000).toFixed(0)+'K'}}} }
+    options: {
+      responsive:true,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},
+      scales:{
+        x:{ grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} },
+        y:{ ticks:{callback:v=>'¥'+(v/1000).toFixed(0)+'K'}, grid:{color:SOFT_GRID}, border:{color:SOFT_AXIS} }
+      }
+    }
   });
 
   // ── Staff Detail Tab ──
@@ -634,18 +820,18 @@ function renderStaffDetail(s) {
   if (!s) return;
   const items = [
     {l:'新規担当数',v:s.newAssigned}, {l:'新規契約数',v:s.newContracts},
-    {l:'新規契約率',v:pct(s.newContractRate),c:s.newContractRate>=STD.newContractRate?'#00CEC9':'#FF6B6B'},
-    {l:'新規契約単価',v:fmt(s.newContractUnitPrice)}, {l:'新規売上',v:fmt(s.newSales),c:'#74B9FF'},
+    {l:'新規契約率',v:pct(s.newContractRate),c:s.newContractRate>=STD.newContractRate?'#10B981':'#EF4444'},
+    {l:'新規契約単価',v:fmt(s.newContractUnitPrice)}, {l:'新規売上',v:fmt(s.newSales),c:'#3B82F6'},
     {l:'オンダ新規数',v:s.ondaNew},
-    {l:'オンダ契約率',v:pct(s.ondaContractRate),c:s.ondaContractRate>=STD.ondaContractRate?'#00CEC9':'#FF6B6B'},
+    {l:'オンダ契約率',v:pct(s.ondaContractRate),c:s.ondaContractRate>=STD.ondaContractRate?'#10B981':'#EF4444'},
     {l:'オンダ契約単価',v:fmt(s.ondaContractUnitPrice)}, {l:'ハーブ新規数',v:s.herbNew},
-    {l:'ハーブ契約率',v:pct(s.herbContractRate),c:s.herbContractRate>=STD.herbContractRate?'#00CEC9':'#FF6B6B'},
-    {l:'ハーブ売上',v:fmt(s.herbSales),c:'#00B894'}, {l:'ハーブ契約単価',v:fmt(s.herbUnitPrice)},
+    {l:'ハーブ契約率',v:pct(s.herbContractRate),c:s.herbContractRate>=STD.herbContractRate?'#10B981':'#EF4444'},
+    {l:'ハーブ売上',v:fmt(s.herbSales),c:'#14B8A6'}, {l:'ハーブ契約単価',v:fmt(s.herbUnitPrice)},
   ];
 
   document.getElementById('staffSummary').innerHTML = `
-    <div style="font-size:22px;font-weight:800;margin-bottom:4px">${s.name}</div>
-    <div style="font-size:12px;color:var(--text-sub);margin-bottom:20px">個人成績サマリー</div>
+    <div style="font-size:22px;font-weight:1000;margin-bottom:4px;color:var(--text)">${s.name}</div>
+    <div style="font-size:12px;color:var(--text-sub);margin-bottom:18px;font-weight:800">個人成績サマリー</div>
     <div class="stat-grid">${items.map(i=>`
       <div class="stat-item">
         <div class="stat-label">${i.l}</div>
@@ -661,11 +847,32 @@ function renderStaffDetail(s) {
       labels: ['新規契約率','オンダ契約率','ハーブ契約率','担当数','単価スコア'],
       datasets: [{
         label: s.name,
-        data: [s.newContractRate*100, s.ondaContractRate*100, s.herbContractRate*100, Math.min(s.newAssigned/10*100,100), Math.min(s.newContractUnitPrice/200000*100,100)],
-        backgroundColor: 'rgba(108,92,231,0.3)', borderColor: '#6C5CE7', borderWidth: 2, pointBackgroundColor: '#6C5CE7'
+        data: [
+          s.newContractRate*100,
+          s.ondaContractRate*100,
+          s.herbContractRate*100,
+          Math.min(s.newAssigned/10*100,100),
+          Math.min(s.newContractUnitPrice/200000*100,100)
+        ],
+        backgroundColor: 'rgba(255,77,157,0.18)',
+        borderColor: '#FF4D9D',
+        borderWidth: 2,
+        pointBackgroundColor: '#FF4D9D'
       }]
     },
-    options: { responsive:true, plugins:{legend:{display:false}}, scales:{r:{beginAtZero:true,max:100,ticks:{stepSize:20,color:'#8891A5'},grid:{color:'#1E2740'},pointLabels:{color:'#8891A5',font:{size:11}}}} }
+    options: {
+      responsive:true,
+      plugins:{legend:{display:false}},
+      scales:{
+        r:{
+          beginAtZero:true,
+          max:100,
+          ticks:{stepSize:20,color:'#6B7280'},
+          grid:{color:SOFT_GRID},
+          pointLabels:{color:'#6B7280',font:{size:11}}
+        }
+      }
+    }
   });
 
   // Progress bars
@@ -682,10 +889,10 @@ function renderStaffDetail(s) {
       return `<div class="progress-item">
         <div class="progress-header">
           <span class="progress-label">${p.l}</span>
-          <span class="progress-value" style="color:${good?'#00CEC9':'#FF6B6B'}">${pct(p.v)} / ${pct(p.t)}</span>
+          <span class="progress-value" style="color:${good?'#10B981':'#EF4444'}">${pct(p.v)} / ${pct(p.t)}</span>
         </div>
         <div class="progress-track">
-          <div class="progress-fill" style="width:${w}%;background:linear-gradient(90deg,${good?'#00CEC9,#00B894':'#FF6B6B,#E17055'})"></div>
+          <div class="progress-fill" style="width:${w}%;background:linear-gradient(90deg,${good?'#10B981,#14B8A6':'#EF4444,#F97316'})"></div>
         </div>
       </div>`;
     }).join('')}`;
@@ -722,7 +929,6 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
   e.target.classList.add('active');
   document.getElementById('tab-' + e.target.dataset.tab).classList.add('active');
-  // Re-render charts for the newly visible tab (Chart.js needs visible canvas)
   setTimeout(() => renderAll(), 50);
 });
 
